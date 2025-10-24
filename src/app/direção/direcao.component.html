@@ -1,0 +1,38 @@
+<div class="container">
+  <h2>Documentos</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Documento</th>
+        <th>Data</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let doc of documentos">
+        <td>{{ doc.id }}</td>
+        <td>{{ doc.documento }}</td>
+        <td>{{ doc.data }}</td>
+        <td><i class="fa fa-trash" (click)="excluirDocumento(doc.id)"></i></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Botão flutuante -->
+  <button class="add-btn" (click)="abrirModal()">+</button>
+
+  <!-- Modal -->
+  <div class="modal" *ngIf="showModal">
+    <div class="modal-content">
+      <h3>Adicionar Documento</h3>
+      <input type="text" placeholder="Nome do documento" [(ngModel)]="novoDocumento.documento" />
+      <input type="date" [(ngModel)]="novoDocumento.data" />
+      <div class="actions">
+        <button (click)="adicionarDocumento()">Salvar</button>
+        <button class="cancel" (click)="fecharModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>

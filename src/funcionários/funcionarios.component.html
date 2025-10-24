@@ -1,0 +1,93 @@
+<div class="container">
+
+  <div class="sidebar">
+    <input type="text" placeholder="Pesquisar funcionário" [(ngModel)]="busca" />
+    <ul>
+      <li *ngFor="let func of filtrarFuncionarios()" (click)="selecionar(func)" [class.active]="func === funcionarioSelecionado">
+        <i class="fa fa-user-circle"></i> {{ func.nome }}
+      </li>
+    </ul>
+    <button class="add-btn" (click)="abrirModal()">+</button>
+  </div>
+
+
+  <div class="content" *ngIf="funcionarioSelecionado">
+    <h2>{{ funcionarioSelecionado.nome }}</h2>
+
+    <div class="tabs">
+      <button [class.active]="abaAtiva==='dados'" (click)="abaAtiva='dados'">Dados Pessoais</button>
+      <button [class.active]="abaAtiva==='contratacao'" (click)="abaAtiva='contratacao'">Contratação</button>
+      <button [class.active]="abaAtiva==='info'" (click)="abaAtiva='info'">Informações adicionais</button>
+      <button class="delete" (click)="excluirFuncionario(funcionarioSelecionado.id)">Excluir</button>
+    </div>
+
+
+    <div *ngIf="abaAtiva==='dados'">
+      <p><b>Telefone:</b> {{ funcionarioSelecionado.telefone }}</p>
+      <p><b>Sexo:</b> {{ funcionarioSelecionado.sexo }}</p>
+      <p><b>Estado Civil:</b> {{ funcionarioSelecionado.estadoCivil }}</p>
+      <p><b>Cidade:</b> {{ funcionarioSelecionado.cidade }}</p>
+      <p><b>Endereço:</b> {{ funcionarioSelecionado.endereco }}</p>
+      <p><b>Raça:</b> {{ funcionarioSelecionado.raca }}</p>
+      <p><b>Data de Nascimento:</b> {{ funcionarioSelecionado.dataNascimento }}</p>
+      <p><b>CPF:</b> {{ funcionarioSelecionado.cpf }}</p>
+      <p><b>PIS:</b> {{ funcionarioSelecionado.pis }}</p>
+      <p><b>Grau de Escolaridade:</b> {{ funcionarioSelecionado.grauEscolaridade }}</p>
+      <p><b>CNPJ:</b> {{ funcionarioSelecionado.cnpj }}</p>
+    </div>
+
+
+    <div *ngIf="abaAtiva==='contratacao'">
+      <p><b>Data de Admissão:</b> {{ funcionarioSelecionado.dataAdmissao }}</p>
+      <p><b>Cargo:</b> {{ funcionarioSelecionado.cargo }}</p>
+      <p><b>Horário:</b> {{ funcionarioSelecionado.horario }}</p>
+      <p><b>Data Exame Médico:</b> {{ funcionarioSelecionado.dataExame }}</p>
+      <p><b>Contrato Experiência:</b> {{ funcionarioSelecionado.contratoExperiencia }}</p>
+      <p><b>Informações adicionais:</b> {{ funcionarioSelecionado.informacoesAdicionais }}</p>
+      <p><b>Promoções:</b> {{ funcionarioSelecionado.promocoes }}</p>
+    </div>
+
+
+    <div *ngIf="abaAtiva==='info'">
+      <p>{{ funcionarioSelecionado.observacoes }}</p>
+    </div>
+  </div>
+
+
+<div class="modal" *ngIf="showModal" [formGroup]="funcionarioForm">    <div class="modal-content">
+        <h3>{{ funcionarioSelecionado ? 'Editar Dados' : 'Cadastrar Novo Funcionário' }}</h3>
+
+        <label>Nome Completo</label>
+        <input type="text" formControlName="Nome" placeholder="Digite o nome completo" />
+
+        <label>Data de Nascimento</label>
+        <input type="date" formControlName="dataNascimento" />
+
+    <label>Sexo</label>
+        <select formControlName="sexo">
+        <option value="Feminino">Feminino</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Prefiro não informar">Prefiro não informar</option>
+    </select>
+
+    <label>Estado Civil</label>
+        <select formControlName="estadoCivil">
+        <option value="Casado">Casado</option>
+        <option value="Divorciado">Divorciado</option>
+        <option value="Solteiro">Solteiro</option>
+        <option value="Viúvo">Viúvo</option>
+        <option value="Separado Judicialmente">Separado Judicialmente</option>
+    </select>
+
+        <label>CPF</label>
+        <input type="text" formControlName="cpf" placeholder="Digite o cpf" />
+
+        <label>PIS</label>
+        <input type="text" formControlName="pis" placeholder="Digite o pis" />
+
+        <div class="actions">
+            <button (click)="salvarFuncionario()">Salvar</button> 
+        <button class="cancel" (click)="fecharModal()">Cancelar</button>
+    </div>
+    </div>
+  </div>
